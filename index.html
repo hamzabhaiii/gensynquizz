@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gensyn Quiz — 20 Questions</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 700px; margin: 30px auto; padding: 0 20px; color: #0b1220; }
+  h1 { text-align: center; }
+  #question-box { border: 1px solid #ccc; border-radius: 10px; padding: 20px; margin-bottom: 20px; background: #f9f9f9; }
+  label { display: block; margin: 8px 0; cursor: pointer; }
+  button { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+  button:hover { background: #0056b3; }
+</style>
+</head>
+<body>
+
+<h1>Gensyn Quiz — 20 Questions</h1>
+<div id="question-box"></div>
+<button id="next-btn">Next</button>
+
+<script>
+// 20 Questions Array
+const questions = [
+  {
+    question: "What does Gensyn describe itself as?",
+    answers: [
+      { text: "The network for machine intelligence", correct: true },
+      { text: "A social media network", correct: false },
+      { text: "An online store", correct: false },
+      { text: "A music streaming service", correct: false }
+    ]
+  },
+  {
+    question: "Which page contains Gensyn's research listings?",
+    answers: [
+      { text: "/research", correct: true },
+      { text: "/contact", correct: false },
+      { text: "/about", correct: false },
+      { text: "/help", correct: false }
+    ]
+  },
+  {
+    question: "Which core challenge does the Gensyn protocol address?",
+    answers: [
+      { text: "Consistent Execution", correct: true },
+      { text: "Making videos", correct: false },
+      { text: "Selling ads", correct: false },
+      { text: "Video editing", correct: false }
+    ]
+  },
+  {
+    question: "What is 'CodeAssist' according to Gensyn?",
+    answers: [
+      { text: "An assistant that learns as you code", correct: true },
+      { text: "A food delivery app", correct: false },
+      { text: "A photo editor", correct: false },
+      { text: "A calendar tool", correct: false }
+    ]
+  },
+  {
+    question: "Which category includes the project 'SAPO'?",
+    answers: [
+      { text: "Execution", correct: true },
+      { text: "Travel", correct: false },
+      { text: "Finance", correct: false },
+      { text: "Shopping", correct: false }
+    ]
+  },
+  {
+    question: "What is 'RL Swarm'?",
+    answers: [
+      { text: "A peer-to-peer system for collaborative reinforcement learning", correct: true },
+      { text: "A social network", correct: false },
+      { text: "An email client", correct: false },
+      { text: "A payment app", correct: false }
+    ]
+  },
+  {
+    question: "Which system is focused on verification over untrusted nodes?",
+    answers: [
+      { text: "Verde", correct: true },
+      { text: "A music app", correct: false },
+      { text: "A weather widget", correct: false },
+      { text: "A calendar", correct: false }
+    ]
+  },
+  {
+    question: "Which library enables bitwise reproducibility for Verde?",
+    answers: [
+      { text: "RepOps", correct: true },
+      { text: "PhotoLib", correct: false },
+      { text: "SoundKit", correct: false },
+      { text: "MapsAPI", correct: false }
+    ]
+  },
+  {
+    question: "Which project aims to replace global synchronization in distributed training?",
+    answers: [
+      { text: "NoLoCo", correct: true },
+      { text: "An image cropper", correct: false },
+      { text: "A chat app", correct: false },
+      { text: "A text editor", correct: false }
+    ]
+  },
+  {
+    question: "What is 'SkipPipe' primarily described as?",
+    answers: [
+      { text: "A pipeline parallel training method", correct: true },
+      { text: "A social feed", correct: false },
+      { text: "A database", correct: false },
+      { text: "A spreadsheet", correct: false }
+    ]
+  },
+  {
+    question: "SkipPipe claims to reduce training iteration time by about what percentage?",
+    answers: [
+      { text: "55%", correct: true },
+      { text: "5%", correct: false },
+      { text: "1%", correct: false },
+      { text: "0%", correct: false }
+    ]
+  },
+  {
+    question: "What fault tolerance is mentioned for SkipPipe?",
+    answers: [
+      { text: "50% node failure tolerance", correct: true },
+      { text: "0% tolerance", correct: false },
+      { text: "10% tolerance", correct: false },
+      { text: "100% tolerance", correct: false }
+    ]
+  },
+  {
+    question: "Which project provides a fault-tolerant method for pipeline parallel training?",
+    answers: [
+      { text: "CheckFree", correct: true },
+      { text: "A photo filter", correct: false },
+      { text: "A music player", correct: false },
+      { text: "A messaging service", correct: false }
+    ]
+  },
+  {
+    question: "Which research item focuses on mixture-of-experts and heterogeneity?",
+    answers: [
+      { text: "Diverse Expert Ensembles", correct: true },
+      { text: "A shopping list", correct: false },
+      { text: "A drawing app", correct: false },
+      { text: "A clock", correct: false }
+    ]
+  },
+  {
+    question: "What is the Gensyn 'Testnet' described as?",
+    answers: [
+      { text: "A custom rollup dedicated to machine learning", correct: true },
+      { text: "A movie streaming site", correct: false },
+      { text: "An online store", correct: false },
+      { text: "A fitness tracker", correct: false }
+    ]
+  },
+  {
+    question: "Which project is explicitly peer-to-peer?",
+    answers: [
+      { text: "RL Swarm", correct: true },
+      { text: "A blog", correct: false },
+      { text: "A corporate site", correct: false },
+      { text: "A single-user app", correct: false }
+    ]
+  },
+  {
+    question: "Which project mentions pipeline parallel training improvements?",
+    answers: [
+      { text: "CheckFree", correct: true },
+      { text: "A weather plugin", correct: false },
+      { text: "A music plugin", correct: false },
+      { text: "A calendar", correct: false }
+    ]
+  },
+  {
+    question: "Which project handles trustless verification?",
+    answers: [
+      { text: "Verde", correct: true },
+      { text: "A music player", correct: false },
+      { text: "A blog aggregator", correct: false },
+      { text: "A social feed", correct: false }
+    ]
+  },
+  {
+    question: "Which project enables training in low-bandwidth heterogeneous networks?",
+    answers: [
+      { text: "NoLoCo", correct: true },
+      { text: "A calendar app", correct: false },
+      { text: "A photo editor", correct: false },
+      { text: "A simple counter", correct: false }
+    ]
+  },
+  {
+    question: "Which library is used for bitwise reproducibility in Gensyn projects?",
+    answers: [
+      { text: "RepOps", correct: true },
+      { text: "SoundKit", correct: false },
+      { text: "PhotoLib", correct: false },
+      { text: "MapsAPI", correct: false }
+    ]
+  }
+];
+
+// Randomize questions
+const selected = questions.sort(() => Math.random() - 0.5);
+
+let current = 0;
+let score = 0;
+
+const qBox = document.getElementById("question-box");
+const nextBtn = document.getElementById("next-btn");
+
+function showQuestion() {
+  const q = selected[current];
+  let html = `<h2>Question ${current + 1} of 20</h2>`;
+  html += `<p><strong>${q.question}</strong></p>`;
+  const shuffled = q.answers.sort(() => Math.random() - 0.5);
+  shuffled.forEach((opt, i) => {
+    html += `<label><input type="radio" name="answer" value="${opt.correct}"> ${opt.text}</label>`;
+  });
+  qBox.innerHTML = html;
+}
+
+nextBtn.addEventListener("click", () => {
+  const chosen = document.querySelector(`input[name="answer"]:checked`);
+  if (!chosen) {
+    alert("Please select an answer.");
+    return;
+  }
+  if (chosen.value === "true") score++;
+  current++;
+  if (current >= 20) {
+    qBox.innerHTML = `<h2>Quiz Completed!</h2><p>Your Score: <strong>${score} / 20</strong></p>`;
+    nextBtn.style.display = "none";
+  } else {
+    showQuestion();
+  }
+});
+
+showQuestion();
+</script>
+
+</body>
+</html>
